@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugar Stack | Homemade cookies and pancakes</title><meta name="description" content="Chocolate chunk cookies baked at home and delivered to your door. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff7ec;--brown:#3b2418;--caramel:#d98a3d;--choc:#5a3322;--soft:#f6e6d0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{white-space:nowrap;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--choc)}.logo b{color:var(--caramel)}
+nav{display:flex;gap:12px;align-items:center;font-size:14px;white-space:nowrap}nav a{text-decoration:none}
+.lang{border:1px solid var(--brown);border-radius:99px;padding:2px 12px}
+.hero{display:grid;gap:24px;align-items:center;padding:24px 0 40px}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:0 0 12px;font-weight:800}
+.hero p{font-size:18px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--caramel);color:#fff;font-weight:800;border:0;border-radius:99px;padding:12px 26px;font-size:17px;text-decoration:none;cursor:pointer;font-family:inherit}
+.ph{position:relative}.ph img{width:100%;border-radius:24px;display:block;box-shadow:0 12px 30px rgba(59,36,24,.2)}
+.ph small{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(255,247,236,.9);padding:0 10px;border-radius:99px;font-size:12px}
+section{padding:32px 0}h2{font-size:28px;margin:0 0 16px;font-weight:800}
+.cards{display:grid;gap:16px}@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--soft);border-radius:20px;padding:22px}.card h3{margin:0 0 6px;font-size:22px}.card p{margin:0 0 12px}
+.price{font-weight:800;font-size:22px;color:var(--choc)}.price span{font-weight:400;font-size:14px}
+.tag{display:inline-block;background:var(--brown);color:var(--cream);border-radius:99px;padding:2px 14px;font-size:14px}
+.card img{width:100%;border-radius:14px;margin-bottom:12px;aspect-ratio:4/3;object-fit:cover}.card small{display:block;font-size:12px;opacity:.7;margin:-6px 0 8px}.card.dim{opacity:.8}
+ol{padding-inline-start:22px;margin:0}li{margin-bottom:8px}
+.note{font-size:14px;opacity:.85;margin-top:14px}
+form{display:grid;gap:12px;max-width:520px}label{display:grid;gap:4px;font-weight:600}
+input,textarea{font:inherit;padding:10px 14px;border:1px solid #d9c3a5;border-radius:12px;background:#fff;color:var(--brown)}
+footer{padding:28px 0 40px;text-align:center;font-size:14px;opacity:.8}
+</style></head><body><div class="wrap">
+<header><div class="logo">Sugar <b>Stack</b></div><nav><a href="#menu">Menu</a><a href="#how">How to order</a><a href="#order">Order</a><a class="lang" href="index.html">العربية</a></nav></header>
+<div class="hero"><div><h1>Homemade chocolate chunk cookies</h1><p>Baked at home in small batches, and delivered to your door. Pancakes are coming soon.</p><a class="btn" href="#order">Order on WhatsApp</a></div>
+<div class="ph"><img src="img/hero.jpg" alt="A plate of chocolate chunk cookies next to pancakes with chocolate sauce"><small>Illustrative photo</small></div></div>
+<section id="menu"><h2>Menu</h2><div class="cards">
+<div class="card"><img src="img/cookies-real.jpg" alt="cookies"><small>Real photo from our kitchen</small><h3>Chocolate chunk cookie</h3><p>Sold by the piece. Baked after you order, so order a day ahead.</p><div class="price">EGP 30 <span>per cookie</span></div></div>
+<div class="card dim"><img src="img/pancakes-illustrative.jpg" alt="pancakes"><small>Illustrative image</small><h3>Pancakes</h3><p>Pancakes with chocolate sauce. Minimum order 6 pieces, EGP 75.</p><span class="tag">Coming soon</span></div></div></section>
+<section id="how"><h2>How to order</h2><ol><li>Pick how many cookies and add your name and address below.</li><li>WhatsApp opens with your order ready. Press send.</li><li>We confirm the time with you. Pay on delivery (delivery is EGP 40).</li></ol><p class="note">Delivery is a flat EGP 40 for any order inside Cairo, paid by the customer. Ingredients: flour, butter, eggs, sugar, chocolate. Contains gluten, dairy and eggs.</p></section>
+<section id="order"><h2>Order now</h2>
+<form id="f"><label>Number of cookies<input id="q" type="number" min="1" max="20" value="1" required></label>
+<label>Your name<input id="n" required autocomplete="name"></label>
+<label>Address and area<textarea id="a" rows="2" required></textarea></label>
+<label>Notes (optional)<textarea id="o" rows="2"></textarea></label>
+<button class="btn" type="submit">Send order on WhatsApp</button></form></section>
+<footer>Sugar Stack. Homemade cookies and pancakes.</footer></div>
+<script>
+// TODO: set the real WhatsApp number (international format, digits only) before publishing.
+var PHONE="201004363271";
+var MSG="Hi Sugar Stack, I would like to order %q cookie(s) (EGP 30 each).%0AName: %n%0AAddress: %a%0ANotes: %o";
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+var v=function(i){return encodeURIComponent(document.getElementById(i).value.trim())};
+var t=MSG.replace("%q",v("q")).replace("%n",v("n")).replace("%a",v("a")).replace("%o",v("o")||"-");
+window.open("https://wa.me/"+PHONE+"?text="+t,"_blank","noopener")});
+</script></body></html>
